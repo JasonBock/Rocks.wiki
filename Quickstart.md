@@ -170,10 +170,35 @@ If generics are in play, Rocks can handle that:
 
 ### Mocking Methods with ref/out Parameters
 
-Methods with either `ref` or `out` parameters are somewhat tricky to handle. You have to set up a delegate to make it work. The reason why is because Rocks uses `Action` and `Func` a lot to set up all the expectations and whatnot, and you can't specify methods with either one of them that have a `ref` or `out` parameter. So, here's how you do it:
+Methods with either `ref` or `out` parameters are somewhat tricky to handle. You have to set up a delegate to make it work. The reason why is because Rocks uses `Action` and `Func` a lot to set up all the expectations and whatnot, and you can't specify methods with either one of them that have a `ref` or `out` parameter. So, here's how you do it. First, let's define the interface to mock:
 
+	public interface IHaveRefs
+	{
+		void Target(ref int a);
+	}
 
-{TODO: Finish}
+Now we need to define a delegate for this method and a target for the delegate:
+
+	public delegate void RefTargetDelegate(ref int a);
+
+	private static void RefTarget(ref int a) { }
+
+Finally, we can create the mock:
+
+	var a = 1;
+
+	var rock = Rock.Create<IHaveRefs>();
+	rock.Handle(_ => _.Target(ref a), 
+		new RefTargetDelegate(Quickstart.RefTarget));
+
+	var chunk = rock.Make();
+	chunk.Target(ref a);
+
+	rock.Verify();
+
+Admittedly, this is somewhat crude, but it does get around the `Action` and `Func` limitations. Usually there aren't a lot of methods that have `ref` and/or `out` parameters so this shouldn't be a common thing to do in code.
+
+As a side note, it would be nice to create a VS extension for Rocks where the developer could get a context menu option for a method that has a `ref` or an `out` and automatically generate the delegate and target method for them. There's an issue in the Rocks issues list if anyone wants to grab it and work on that :).
 
 ### Mocking Properties
 
