@@ -2,6 +2,8 @@
 
 New to Rocks? In this page, we'll cover the essentials of what Rocks can do so you can get up to speed on the API with little effort. We'll go through creating mocks and how you handle methods, properties and events. We'll show what "makes" are and where they're useful. We'll illustrate how you can use options with your mocks to debug the generated code. We'll also demonstrate how you can test asynchronous code. We'll finish the conversation by showing how you can pre-generate mocks.
 
+Remember that this is just a quickstart. You can always browse the tests in source to see specific examples of a case that may not be covered in detail here.
+
 ## Creating Mocks
 
 There's a lot of scenarios that can be encountered when you want to create a mock. In this section we'll cover all of them.
@@ -220,7 +222,7 @@ Here's how you set up the expectation:
 
 	rock.Verify();
 
-If the name of the property would change via a refactor, this code would still work.
+If the name of the property would change via a refactor, this code would still work. Note that you can also set up callback and expected call counts just like you can with methods.
 
 ### Mocking Indexers
 
