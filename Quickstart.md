@@ -130,6 +130,10 @@ You can provide a lambda that will be called when a method is invoked so you can
 
 Note that you must use a generic version of `Handle()` to specify the argument types for the lambda.
 
+### Returning Values
+
+{TODO: Finish}
+
 ### Passing Constructor Arguments to a Mock
 
 If you want to mock a class with virtual members where the class only has constructors with multiple arguments, you can do it. You pass the constructor arguments to `Make()`. Here's an example:
