@@ -130,9 +130,24 @@ Note that you must use a generic version of `Handle()` to specify the argument t
 
 ### Passing Constructor Arguments to a Mock
 
-If you want to mock a class with virtual members where the class only has constructors with multiple arguments, you can do it. You pass the constructor arguments to `Make()`:
+If you want to mock a class with virtual members where the class only has constructors with multiple arguments, you can do it. You pass the constructor arguments to `Make()`. Here's an example:
 
-{TODO: Finish}
+	public class MockedClass
+	{
+		public MockedClass(int value) { }
+
+		public virtual void Target() { }
+	}
+
+	// ...
+
+	var rock = Rock.Create<MockedClass>();
+	rock.Handle(_ => _.Target());
+
+	var chunk = rock.Make(new object[] { 44 });
+	chunk.Target();
+
+	rock.Verify();
 
 ### Mocking Generic Methods
 
