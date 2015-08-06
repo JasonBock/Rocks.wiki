@@ -113,9 +113,24 @@ We haven't covered properties yet, but this works with them as well.
 
 ### Implementing Handled Methods
 
-{TODO: Finish}
+You can provide a lambda that will be called when a method is invoked so you can do things like capture method argument values:
+
+	var value = 0;
+
+	var rock = Rock.Create<IHaveParameterExpectations>();
+	rock.Handle<int>(_ => _.Target(Arg.Is<int>(i => i > 10)), 
+		a => value = a);
+
+	var chunk = rock.Make();
+	chunk.Target(44);
+
+	rock.Verify();
+
+Note that you must use a generic version of `Handle()` to specify the argument types for the lambda.
 
 ### Passing Constructor Arguments to a Mock
+
+If you want to mock a class with virtual members where the class only has constructors with multiple arguments, you can do it. You pass the constructor arguments to `Make()`:
 
 {TODO: Finish}
 
