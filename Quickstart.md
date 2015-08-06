@@ -69,8 +69,6 @@ If you want to specify logic to validate the given value, you use `Arg.Is<>()`:
 
 	rock.Verify();
 
-{TODO: Finish}
-
 ### Method Call Counts
 
 {TODO: Finish, note that this works with properties as well}
