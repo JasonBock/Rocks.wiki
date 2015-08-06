@@ -151,9 +151,27 @@ If you want to mock a class with virtual members where the class only has constr
 
 ### Mocking Generic Methods
 
-{TODO: Finish}
+If generics are in play, Rocks can handle that:
+
+	public interface IHaveGenerics<T>
+	{
+		void Target<Q>(T a, Q b);
+	}
+
+	// ...
+
+	var rock = Rock.Create<IHaveGenerics<string>>();
+	rock.Handle(_ => _.Target<int>("a", 44));
+
+	var chunk = rock.Make();
+	chunk.Target("a", 44);
+
+	rock.Verify();
 
 ### Mocking Methods with ref/out Parameters
+
+Methods with either `ref` or `out` parameters are somewhat tricky to handle. You have to set up a delegate to make it work. The reason why is because Rocks uses `Action` and `Func` a lot to set up all the expectations and whatnot, and you can't specify methods with either one of them that have a `ref` or `out` parameter. So, here's how you do it:
+
 
 {TODO: Finish}
 
