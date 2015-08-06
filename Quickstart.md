@@ -69,9 +69,47 @@ If you want to specify logic to validate the given value, you use `Arg.Is<>()`:
 
 	rock.Verify();
 
+You can also specify multiple expectations:
+
+	var rock = Rock.Create<IHaveParameterExpectations>();
+	rock.Handle(_ => _.Target(Arg.Is<int>(a => a > 20 && a < 50)));
+	rock.Handle(_ => _.Target(10));
+
+	var chunk = rock.Make();
+	chunk.Target(44);
+	chunk.Target(10);
+
+	rock.Verify();
+
 ### Method Call Counts
 
-{TODO: Finish, note that this works with properties as well}
+You may want to verify that code under test calls a method a specific number of times. You can do that by specifying an expected call count:
+
+	var rock = Rock.Create<IAmSimple>();
+	rock.Handle(_ => _.TargetAction(), 2);
+
+	var chunk = rock.Make();
+	chunk.TargetAction();
+	chunk.TargetAction();
+
+	rock.Verify();
+
+This also works with multiple expectations:
+
+	var rock = Rock.Create<IHaveParameterExpectations>();
+	rock.Handle(_ => _.Target(44), 2);
+	rock.Handle(_ => _.Target(22), 3);
+
+	var chunk = rock.Make();
+	chunk.Target(22);
+	chunk.Target(44);
+	chunk.Target(22);
+	chunk.Target(44);
+	chunk.Target(22);
+
+	rock.Verify();
+
+We haven't covered properties yet, but this works with them as well.
 
 ### Implementing Handled Methods
 
