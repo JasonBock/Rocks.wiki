@@ -202,7 +202,25 @@ As a side note, it would be nice to create a VS extension for Rocks where the de
 
 ### Mocking Properties
 
-{TODO: Finish}
+Handling properties with expressions is kind of a pain. Thankfully, C#6 added `nameof()`, which makes it safer to do what needs to be done in Rocks. Here's an interface with a property:
+
+	public interface IHaveAProperty
+	{
+		string GetterAndSetter { get; set; }
+	}
+
+Here's how you set up the expectation:
+
+	var rock = Rock.Create<IHaveAProperty>();
+	rock.Handle(nameof(IHaveAProperty.GetterAndSetter));
+
+	var chunk = rock.Make();
+	chunk.GetterAndSetter = Guid.NewGuid().ToString();
+	var value = chunk.GetterAndSetter;
+
+	rock.Verify();
+
+If the name of the property would change via a refactor, this code would still work.
 
 ### Mocking Indexers
 
