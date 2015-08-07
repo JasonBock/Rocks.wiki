@@ -230,15 +230,94 @@ If the name of the property would change via a refactor, this code would still w
 
 ### Mocking Indexers
 
-{TODO: Finish}
+Indexers are not something a lot of .NET developers use, but if you do, you can mock them in Rocks:
+
+	public interface IHaveIndexer
+	{
+		string this[string a] { get; set; }
+	}
+
+	// ...
+
+	var indexer1 = Guid.NewGuid().ToString();
+	var indexer1SetValue = Guid.NewGuid().ToString();
+	var returnValue = Guid.NewGuid().ToString();
+	string setValue = null;
+
+	var rock = Rock.Create<IHaveIndexer>();
+	rock.Handle(() => indexer1, _ => returnValue, (i1, value) => setValue = value);
+
+	var chunk = rock.Make();
+	var propertyValue = chunk[indexer1];
+	chunk[indexer1] = indexer1SetValue;
+
+	rock.Verify();
+
+The first expression sets up the expectation of what the indexer value will be. The other two functions specify how the getter and setter should be handled.
+
+Rocks has an artificial limit of being able to handle indexers with up to 4 parameters using this approach. It's rare enough to see classes with an indexer in place, even less so an indexer that has more than 1 parameters. If you run into a case with an indexer you want to mock that has a bunch of, there is an override of `Handle()` that takes a parameter of type `Expression<Func<object[]>>`. Hopefully you never run into this!
 
 ### Mocking Events
 
-{TODO: Finish}
+If there's an event on the mock, you can raise it as part of a member's usage:
+
+	public interface IHaveAnEvent
+	{
+		event EventHandler TargetEvent;
+		void Target(int a);
+	}
+
+	// ...
+
+	var rock = Rock.Create<IHaveAnEvent>();
+	rock.Handle(_ => _.Target(1))
+		.Raises(nameof(IHaveAnEvent.TargetEvent), EventArgs.Empty);
+
+	var wasEventRaised = false;
+	var chunk = rock.Make();
+	chunk.TargetEvent += (s, e) => wasEventRaised = true;
+	chunk.Target(1);
+
+	rock.Verify();
 
 ## Using Makes
 
-{TODO: Finish}
+There are times where your mock needs to return a value where you want to ensure that the return value is a specific instance. As you've seen with these Rocks examples, you always do `Rock.Create()`, set up expectations, and then call `Make()`. If you need a mock with no expectations, you create a "make":
+
+	public interface IValue { }
+
+	public interface IProduceValue
+	{
+		IValue Produce();
+	}
+
+	public class UsesProducer
+	{
+		private readonly IProduceValue producer;
+
+		public UsesProducer(IProduceValue producer)
+		{
+			this.producer = producer;
+		}
+
+		public IValue GetValue()
+		{
+			return this.producer.Produce();
+		}
+	}
+
+	// ...
+
+	var value = Rock.Make<IValue>();
+
+	var producer = Rock.Create<IProduceValue>();
+	producer.Handle(_ => _.Produce()).Returns(value);
+
+	var uses = new UsesProducer(producer.Make());
+
+	var producedValue = uses.GetValue();
+
+	// producedValue and value are the same references.
 
 ## Using Options
 
