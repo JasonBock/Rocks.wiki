@@ -132,7 +132,15 @@ Note that you must use a generic version of `Handle()` to specify the argument t
 
 ### Returning Values
 
-{TODO: Finish}
+If a method returns a value, you can use the `Returns()` method on the `MethodAdornments` object that is returned from the `Handle()` method:
+
+	var rock = Rock.Create<IAmSimple>();
+	rock.Handle<int>(_ => _.TargetFunc()).Returns(44);
+
+	var chunk = rock.Make();
+	var x = chunk.TargetFunc();
+
+	rock.Verify();
 
 ### Passing Constructor Arguments to a Mock
 
