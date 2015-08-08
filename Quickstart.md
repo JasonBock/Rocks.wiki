@@ -384,6 +384,11 @@ If your mock returns a `Task`, or you're using that returned value with `async/a
 
 ## Pre-Generating Mocks
 
+Rocks has the capability to pre-generate mocks. That is, you can give Rocks an assembly and it'll generate a mock for every type that can have a mock. This feature is somewhat primitive in that there's no elegant way to handle naming collisions or tell Rocks to create custom types composes of complex inheritance relationships among a number of types, but the core feature is there. There's also a MSBuild task in Rocks so you can add it to a project and run it as a post-build step to always create the generated assembly after the targeted assembly is built. Here's code that shows how this works to generate all types from the assembly that contains `System.Object`:
+
+	var mockAssembly = new RockAssembly(typeof(object).Assembly,
+		new Options(CodeFileOptions.Create)).Result;
+
 # Conclusion
 
 You've now seen the majority of cases that Rocks can handle. There are other scenarios that Rocks can address as well - e.g. members that use pointer types - so remember to look at the test suite in source code to see if there's an example for something you're looking to do that wasn't covered here. Happy coding!
