@@ -331,15 +331,59 @@ There are times where your mock needs to return a value where you want to ensure
 
 When you create a mock, you have some options available to you to control what happens during mock generation. The `Options` class, which is passed into one of the overloads of `Rock.Create()`, has 4 values that can passed into the numerous `Options` constructors:
 
-* **`Caching`** - The mock type generated for a given type is cached by default (`CachingOptions.UseCache`). If you want, you can make a mock type for every instance of a given type by specifying `GenerateNewInstance`.
+* **`Caching`** - The mock type generated for a given type is cached by default (`CachingOptions.UseCache`). If you want, you can make a mock type for every instance of a given type by specifying `GenerateNewInstance`. Note that a "make" is always cached, even if you specify otherwise.
 * **`CodeFile`** - Because Rocks uses the new Compiler APIs to generate the mock, a block of C# is generated that represents the mock, which is passed to the compiler. By default, `CodeFileOptions.None` is used, but if you want to see the generated code (and step into it if debugging is turned on), specify `CodeFileOptions.Create`.
 * **`Optimization`** - The default is `OptimizationSettings.Release`, but if you want to debug the mock code, use `OptimizationSettings.Debug`.
 * **`Serialization`** - If you want to serialize a mock, you can specify `SerializationOptions.Supported`. Otherwise, the default is `SerializationOptions.NotSupported`.
 
 ## Handling Asynchronous Code
 
-{TODO: Finish}
+If your mock returns a `Task`, or you're using that returned value with `async/await`, you can create mocks that will allow you to test it, either by returning a completed task, or an asynchronous lambda. Here's code that illustrates both options:
+
+	public interface IAmAsync
+	{
+		Task<int> GoAsync();
+	}
+
+	public class UsesAsync
+	{
+		private readonly IAmAsync amAsync;
+
+		public UsesAsync(IAmAsync amAsync)
+		{
+			this.amAsync = amAsync;
+		}
+
+		public async Task<int> RunGoAsync()
+		{
+			return await this.amAsync.GoAsync();
+		}
+	}
+
+	// Completed task option...
+
+	var rock = Rock.Create<IAmAsync>();
+	rock.Handle(_ => _.GoAsync()).Returns(Task.FromResult<int>(44));
+
+	var uses = new UsesAsync(rock.Make());
+
+	rock.Verify();
+
+	// Asynchronous lambda option...
+	var rock = Rock.Create<IAmAsync>();
+	rock.Handle(_ => _.GoAsync()).Returns(
+		async () =>
+		{
+			await Task.Yield();
+			return 44;
+		});
+
+	var uses = new UsesAsync(rock.Make());
+
+	rock.Verify();
 
 ## Pre-Generating Mocks
 
-{TODO: Finish}
+# Conclusion
+
+You've now seen the majority of cases that Rocks can handle. There are other scenarios that Rocks can address as well - e.g. members that use pointer types - so remember to look at the test suite in source code to see if there's an example for something you're looking to do that wasn't covered here. Happy coding!
