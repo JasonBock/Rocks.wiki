@@ -290,7 +290,7 @@ If there's an event on the mock, you can raise it as part of a member's usage:
 
 ## Using Makes
 
-There are times where your mock needs to return a value where you want to ensure that the return value is a specific instance. As you've seen with these Rocks examples, you always do `Rock.Create()`, set up expectations, and then call `Make()`. If you need a mock with no expectations, you create a "make":
+There are times where your mock needs to return a value where you want to ensure that the return value is a specific instance. As you've seen with these Rocks examples, you always do `Rock.Create()`, set up expectations, and then call `Make()`. If you need a mock with no expectations, you create a "make" via a call to `Rock.Make()`:
 
 	public interface IValue { }
 
@@ -326,6 +326,8 @@ There are times where your mock needs to return a value where you want to ensure
 	var producedValue = uses.GetValue();
 
 	// producedValue and value are the same references.
+
+Notice that makes do no have any expectations set up on them so they can't be verified. If you call a method on a make that returns a value, it'll return the default value of the return type (same thing applies for getters on properties).
 
 ## Using Options
 
