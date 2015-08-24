@@ -214,7 +214,24 @@ Admittedly, this is somewhat crude, but it does get around the `Action` and `Fun
 
 As a side note, it would be nice to create a VS extension for Rocks where the developer could get a context menu option for a method that has a `ref` or an `out` and automatically generate the delegate and target method for them. There's an [issue](https://github.com/JasonBock/Rocks/issues/28) in the Rocks issues list if anyone wants to grab it and work on that :).
 
-### Mocking Properties
+### Optional Arguments
+
+If your method has optional arguments, you can handle them just like other arguments by specifying an exact value, or via a `Func<T, bool>` evaluation function. You can also use `Arg.IsDefault()` if you want to use the default argument no matter what it is (or if it changes in the future). Here's what that looks like:
+
+	public interface IHaveOptionalArguments
+	{
+		void Target(int a, string b = "b", long c = 44);
+	}
+
+	// ...
+
+	var rock = Rock.Create<IHaveOptionalArguments>();
+	rock.Handle(_ => _.Target(22, Arg.IsDefault<string>(), Arg.IsDefault<long>()));
+
+	var chunk = rock.Make();
+	chunk.Target(22);
+
+	rock.Verify();### Mocking Properties
 
 Handling properties with expressions is kind of a pain. Thankfully, C#6 added `nameof()`, which makes it safer to do what needs to be done in Rocks. Here's an interface with a property:
 
