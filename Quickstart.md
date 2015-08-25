@@ -231,7 +231,9 @@ If your method has optional arguments, you can handle them just like other argum
 	var chunk = rock.Make();
 	chunk.Target(22);
 
-	rock.Verify();### Mocking Properties
+	rock.Verify();
+
+### Mocking Properties
 
 Handling properties with expressions is kind of a pain. Thankfully, C#6 added `nameof()`, which makes it safer to do what needs to be done in Rocks. Here's an interface with a property:
 
