@@ -350,12 +350,13 @@ Notice that makes do no have any expectations set up on them so they can't be ve
 
 ## Using Options
 
-When you create a mock, you have some options available to you to control what happens during mock generation. The `Options` class, which is passed into one of the overloads of `Rock.Create()`, has 4 values that can passed into the numerous `Options` constructors:
+When you create a mock, you have some options available to you to control what happens during mock generation. The `Options` class, which is passed into one of the overloads of `Rock.Create()`, has a number of values that can passed into the `Options` constructor:
 
-* **`Caching`** - The mock type generated for a given type is cached by default (`CachingOptions.UseCache`). If you want, you can make a mock type for every instance of a given type by specifying `GenerateNewInstance`. Note that a "make" is always cached, even if you specify otherwise.
-* **`CodeFile`** - Because Rocks uses the new Compiler APIs to generate the mock, a block of C# is generated that represents the mock, which is passed to the compiler. By default, `CodeFileOptions.None` is used, but if you want to see the generated code (and step into it if debugging is turned on), specify `CodeFileOptions.Create`.
-* **`Optimization`** - The default is `OptimizationSettings.Release`, but if you want to debug the mock code, use `OptimizationSettings.Debug`.
-* **`Serialization`** - If you want to serialize a mock, you can specify `SerializationOptions.Supported`. Otherwise, the default is `SerializationOptions.NotSupported`.
+* **`caching`** - The mock type generated for a given type is cached by default (`CachingOptions.UseCache`). If you want, you can make a mock type for every instance of a given type by specifying `GenerateNewInstance`. Note that a "make" is always cached, even if you specify otherwise.
+* **`codeFile`** - Because Rocks uses the new Compiler APIs to generate the mock, a block of C# is generated that represents the mock, which is passed to the compiler. By default, `CodeFileOptions.None` is used, but if you want to see the generated code (and step into it if debugging is turned on), specify `CodeFileOptions.Create`.
+* **`level`** - The default is `OptimizationSettings.Release`, but if you want to debug the mock code, use `OptimizationSettings.Debug`.
+* **`serialization`** - If you want to serialize a mock, you can specify `SerializationOptions.Supported`. Otherwise, the default is `SerializationOptions.NotSupported`.
+* **`allowWarnings`** - Normally Rocks will not let a mock and its underlying code be generated with compiler warnings (i.e. `AllowWarnings.No`), but if for some reason you run into a scenario where the mock is failing because of a warning that you find acceptable to ignore, set this to `AllowWarnings.Yes`.
 
 ## Handling Asynchronous Code
 
@@ -407,8 +408,7 @@ If your mock returns a `Task`, or you're using that returned value with `async/a
 
 Rocks has the capability to pre-generate mocks. That is, you can give Rocks an assembly and it'll generate a mock for every type that can have a mock. This feature is somewhat primitive in that there's no elegant way to handle naming collisions or tell Rocks to create custom types composes of complex inheritance relationships among a number of types, but the core feature is there. There's also a MSBuild task in Rocks so you can add it to a project and run it as a post-build step to always create the generated assembly after the targeted assembly is built. Here's code that shows how this works to generate all types from the assembly that contains `System.Object`:
 
-	var mockAssembly = new RockAssembly(typeof(object).Assembly,
-		new Options(CodeFileOptions.Create)).Result;
+	var mockAssembly = new RockAssembly(typeof(object).Assembly).Result;
 
 # Conclusion
 
