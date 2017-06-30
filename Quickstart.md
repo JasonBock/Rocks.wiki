@@ -410,6 +410,21 @@ Rocks has the capability to pre-generate mocks. That is, you can give Rocks an a
 
 	var mockAssembly = new RockAssembly(typeof(object).Assembly).Result;
 
+## Pointer Types
+
+Rocks can't mock methods with pointer types. So if you have an interface like this:
+
+	public unsafe interface IHaveReturnPointers
+	{
+		void DoSomething();
+		void TakeAPointerBecauseReasons(int* ptrToSomething);
+		int* ReturnAPointerBecauseReasons();
+	}
+
+You'll see all the methods show up in the `Handle()` overloads, but only `DoSomething()` will work. The other methods will cause exceptions. If analyzers are ever added for Rocks, one will be added to flag any handlers to methods that have pointer types as errors.
+
+Also, there is no plan to add support for this in the future.
+
 # Conclusion
 
 You've now seen the majority of cases that Rocks can handle. There are other scenarios that Rocks can address as well - e.g. members that use pointer types - so remember to look at the test suite in source code to see if there's an example for something you're looking to do that wasn't covered here. Happy coding!
