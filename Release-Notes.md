@@ -1,6 +1,6 @@
 Here is a list of the issues and features related to each release (starting with 2.1.0)
 
-## 2.2.0 Release (not published yet)
+## 2.2.0 Release
 * [Add `IRockWithEvents`](https://github.com/JasonBock/Rocks/issues/62)
 * [Consider Obsoleting `Func<T>` option for `MethodAdornments`](https://github.com/JasonBock/Rocks/issues/70)
 * [Add `GetBaseTypes()`](https://github.com/JasonBock/Rocks/issues/74)
