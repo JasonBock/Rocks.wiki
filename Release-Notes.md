@@ -1,5 +1,13 @@
 Here is a list of the issues and features related to each release (starting with 2.1.0)
 
+## 3.1.0 Release
+* [`GetReferences()` and Caching](https://github.com/JasonBock/Rocks/issues/86)
+* [Add Tests for `IEnumerableOfAssemblyExtensions.Transform()`](https://github.com/JasonBock/Rocks/issues/85)
+
+## 3.0.0 Release
+* [Generate Mock Class in Project Via Refactoring](https://github.com/JasonBock/Rocks/issues/79)
+* [Add .NET Core and Standard 2.0 Support](https://github.com/JasonBock/Rocks/issues/82)
+
 ## 2.2.0 Release
 * [Add `IRockWithEvents`](https://github.com/JasonBock/Rocks/issues/62)
 * [Consider Obsoleting `Func<T>` option for `MethodAdornments`](https://github.com/JasonBock/Rocks/issues/70)
