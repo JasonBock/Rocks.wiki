@@ -71,6 +71,7 @@ With source generators, Rocks has the potential to generate all mocks at compile
 * https://github.com/JasonBock/Rocks/issues/34
 * https://github.com/JasonBock/Rocks/issues/27
 
+Also, see [this issue](https://github.com/JasonBock/Rocks/issues/123) to look into something that may be useful in the Roslyn API to determine if a type is nullable.
 
 ### References:
 * https://github.com/dotnet/roslyn-sdk/tree/master/samples/CSharp/SourceGenerators
