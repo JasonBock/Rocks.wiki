@@ -62,6 +62,7 @@ I think the mocked type could also be generated as a private class within the cl
 
 ### Summary
 With source generators, Rocks has the potential to generate all mocks at compile time (if not sooner) and provider a better interface to express expectations. If this can be done, it'll potentially address a number of Rocks issues. Here's a (probably incomplete) list of those issues:
+* https://github.com/JasonBock/Rocks/issues/126
 * https://github.com/JasonBock/Rocks/issues/121
 * https://github.com/JasonBock/Rocks/issues/114
 * https://github.com/JasonBock/Rocks/issues/109
