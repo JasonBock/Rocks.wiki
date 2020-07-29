@@ -58,12 +58,11 @@ var rock = Rock.Create<IService>();
 ```
 Again, I'm not sure I'll be able to detect that, and I may also need to detect if any changes occur to `IService` as that would require mock regeneration. I'd also have to be smart enough to not generate the mock type if it's needed in other tests.
 
-I think the mocked type could also be generated as a private class within the class that hosts the generated extension methods. Then someone can't inadvertendly use the mock type. Furthermore, `Make()` would end up being an extension method that would have access to that private class.
+I think the mocked type could also be generated as a private class within the class that hosts the generated extension methods. Then someone can't inadvertently use the mock type. Furthermore, `Make()` would end up being an extension method that would have access to that private class.
 
 ### Summary
 With source generators, Rocks has the potential to generate all mocks at compile time (if not sooner) and provider a better interface to express expectations. If this can be done, it'll potentially address a number of Rocks issues. Here's a (probably incomplete) list of those issues:
 * https://github.com/JasonBock/Rocks/issues/126
-* https://github.com/JasonBock/Rocks/issues/121
 * https://github.com/JasonBock/Rocks/issues/114
 * https://github.com/JasonBock/Rocks/issues/109
 * https://github.com/JasonBock/Rocks/issues/107
@@ -71,6 +70,8 @@ With source generators, Rocks has the potential to generate all mocks at compile
 * https://github.com/JasonBock/Rocks/issues/60
 * https://github.com/JasonBock/Rocks/issues/34
 * https://github.com/JasonBock/Rocks/issues/27
+
+The main issue is being tracked [here](https://github.com/JasonBock/Rocks/issues/121).
 
 Also, see [this issue](https://github.com/JasonBock/Rocks/issues/123) to look into something that may be useful in the Roslyn API to determine if a type is nullable.
 
