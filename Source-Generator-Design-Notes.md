@@ -76,8 +76,10 @@ The main issue is being tracked [here](https://github.com/JasonBock/Rocks/issues
 Also, see [this issue](https://github.com/JasonBock/Rocks/issues/123) to look into something that may be useful in the Roslyn API to determine if a type is nullable.
 
 ### References:
-* https://github.com/dotnet/roslyn-sdk/tree/master/samples/CSharp/SourceGenerators
-* https://jaylee.org/archive/2020/04/29/notify-property-changed-with-rosyln-generators.html
-* https://dontcodetired.com/blog/post/C-Source-Generators-Less-Boilerplate-Code-More-Productivity
-* https://dontcodetired.com/blog/post/Using-C-Source-Generators-with-Microsoft-Feature-Management-Feature-Flags
-* https://github.com/TomaszRewak/C-sharp-stack-only-json-parser
+* [Introducing C# Source Generators](https://devblogs.microsoft.com/dotnet/introducing-c-source-generators/)
+* [SourceGenerators Samples](https://github.com/dotnet/roslyn-sdk/tree/master/samples/CSharp/SourceGenerators)
+* [INotifyPropertyChanged with C# 9.0 Source Generators](https://jaylee.org/archive/2020/04/29/notify-property-changed-with-rosyln-generators.html)
+* [C# Source Generators: Less Boilerplate Code, More Productivity](https://dontcodetired.com/blog/post/C-Source-Generators-Less-Boilerplate-Code-More-Productivity)
+* [Using C# Source Generators with Microsoft Feature Management Feature Flags](https://dontcodetired.com/blog/post/Using-C-Source-Generators-with-Microsoft-Feature-Management-Feature-Flags)
+* [StackOnlyJsonParser](https://github.com/TomaszRewak/C-sharp-stack-only-json-parser)
+* [First Look: C# Source Generators](https://daveabrock.com/2020/05/08/first-look-c-sharp-generators)
