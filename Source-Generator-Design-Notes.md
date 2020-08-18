@@ -83,3 +83,4 @@ Also, see [this issue](https://github.com/JasonBock/Rocks/issues/123) to look in
 * [Using C# Source Generators with Microsoft Feature Management Feature Flags](https://dontcodetired.com/blog/post/Using-C-Source-Generators-with-Microsoft-Feature-Management-Feature-Flags)
 * [StackOnlyJsonParser](https://github.com/TomaszRewak/C-sharp-stack-only-json-parser)
 * [First Look: C# Source Generators](https://daveabrock.com/2020/05/08/first-look-c-sharp-generators)
+* [Source Generators in C#](https://channel9.msdn.com/Shows/Visual-Studio-Toolbox/Source-Generators-in-CSharp)
