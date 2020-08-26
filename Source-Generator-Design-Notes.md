@@ -17,7 +17,7 @@ chunk.DoSomething(44);
 rock.Verify();
 ```
 There's a couple of points to mention here:
-* The mock isn't made until runtime. When `Make()` is called, the mock is generated. The thing is, for a given type, the mock type is the same thing. Only the expectations may be different.
+* The mock isn't made until runtime. When `Rock.Create<>()` is called, the mock is generated. The thing is, for a given type, the mock type is the same thing. Only the expectations may be different.
 * The `Handle...()` methods are vast to handle all `Func` and `Action` types, as well as other cases for properties and events. Because Rocks relies upon these out-of-the-box delegate types, we're a bit limited in what can be mocked, and what can't be. For the vast majority of method calls, this is sufficient, but it is a (small) limitation.
 * The type passed into `Handle()` is actually an expression that is parsed to determine what the expectations are.
 ## Source Generator Ideas
